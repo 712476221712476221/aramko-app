@@ -1,0 +1,193 @@
+// اللغات المدعومة
+const translations = {
+    ar: {
+        title: "أرامكو - السوق العالمي",
+        subtitle: "سوق عالمي على شبكة Pi",
+        hero: "كل ما تحتاجه للبناء والتنقل — من البائعين حول العالم.",
+        description: "السيارات والمعدات وقطع الغيار والسيراميك ومواد البناء والعقارات — في كل دولة.",
+        search: "ابحث عن السيارات والسيراميك والأراضي...",
+        order: "طلب من أرامكو",
+        country: "اختر الدولة",
+        allCountries: "كل الدول",
+        features: [
+            "عمولة 1% على المبيعات المكتملة خلال السنة الأولى",
+            "الدفع عبر محفظة Pi داخل التطبيق",
+            "سوق عالمي لجميع الدول"
+        ],
+        disclaimer: "أرامكو منصة مستقلة تماماً ولا علاقة لها بشركة أرامكو السعودية أو شركاتها التابعة.",
+        categories: ["السيارات", "المعدات الثقيلة", "قطع الغيار", "السيراميك", "مواد البناء", "العقارات", "منتجات أخرى"],
+        nav: ["الرئيسية", "البحث", "إضافة", "المفضلة", "حسابي"]
+    },
+    en: {
+        title: "Aramko Global",
+        subtitle: "Worldwide Marketplace",
+        hero: "Everything you need to build and move — from sellers around the world.",
+        description: "Cars, equipment, spare parts, ceramics, building materials, and real estate — in every country.",
+        search: "Search cars, tiles, land...",
+        order: "Aramko Order",
+        country: "Select country",
+        allCountries: "All Countries",
+        features: ["1% commission on completed sales during the first year", "Pay with your Pi wallet in the app", "One global marketplace for every country"],
+        disclaimer: "Aramko is an independent marketplace and is not affiliated with Saudi Aramco or its subsidiaries.",
+        categories: ["Cars", "Heavy Equipment", "Spare Parts", "Ceramics", "Building Materials", "Real Estate", "Other Products"],
+        nav: ["Home", "Search", "Add", "Favorites", "Profile"]
+    },
+    fr: {
+        title: "Aramko Global",
+        subtitle: "Marché mondial",
+        hero: "Tout ce dont vous avez besoin pour construire et vous déplacer.",
+        description: "Voitures, équipements, pièces détachées, céramique, matériaux de construction et immobilier.",
+        search: "Rechercher des voitures, carreaux, terrains...",
+        order: "Commande Aramko",
+        country: "Choisir un pays",
+        allCountries: "Tous les pays",
+        features: ["Commission de 1 % sur les ventes réalisées durant la première année", "Paiement avec votre portefeuille Pi", "Un marché mondial pour tous les pays"],
+        disclaimer: "Aramko est une plateforme indépendante, sans affiliation avec Saudi Aramco.",
+        categories: ["Voitures", "Équipements lourds", "Pièces détachées", "Céramique", "Matériaux", "Immobilier", "Autres produits"],
+        nav: ["Accueil", "Recherche", "Ajouter", "Favoris", "Profil"]
+    },
+    es: {
+        title: "Aramko Global",
+        subtitle: "Mercado mundial",
+        hero: "Todo lo que necesitas para construir y desplazarte.",
+        description: "Vehículos, maquinaria, repuestos, cerámica, materiales de construcción e inmuebles.",
+        search: "Buscar coches, azulejos, terrenos...",
+        order: "Pedido Aramko",
+        country: "Seleccionar país",
+        allCountries: "Todos los países",
+        features: ["Comisión del 1 % en ventas completadas durante el primer año", "Paga con tu monedero Pi", "Un mercado global para todos los países"],
+        disclaimer: "Aramko es un mercado independiente y no está afiliado a Saudi Aramco.",
+        categories: ["Coches", "Maquinaria pesada", "Repuestos", "Cerámica", "Materiales", "Inmuebles", "Otros productos"],
+        nav: ["Inicio", "Buscar", "Añadir", "Favoritos", "Perfil"]
+    },
+    zh: {
+        title: "Aramko 全球市场",
+        subtitle: "全球购物市场",
+        hero: "来自世界各地卖家的建筑、运输和生活所需商品。",
+        description: "汽车、重型设备、零配件、陶瓷、建筑材料和房地产。",
+        search: "搜索汽车、瓷砖、土地...",
+        order: "Aramko 订单",
+        country: "选择国家",
+        allCountries: "所有国家",
+        features: ["第一年已完成交易收取 1% 佣金", "在应用中使用 Pi 钱包付款", "面向全球所有国家的市场"],
+        disclaimer: "Aramko 是独立市场，与沙特阿美及其子公司没有关联。",
+        categories: ["汽车", "重型设备", "零配件", "陶瓷", "建筑材料", "房地产", "其他产品"],
+        nav: ["首页", "搜索", "添加", "收藏", "个人资料"]
+    }
+};
+
+// رموز الدول
+const countryCodes = `
+AD AE AF AG AI AL AM AO AQ AR AS AT AU AW AX AZ
+BA BB BD BE BF BG BH BI BJ BL BM BN BO BQ BR BS BT
+BV BW BY BZ CA CC CD CF CG CH CI CK CL CM CN CO CR
+CU CV CW CX CY CZ DE DJ DK DM DO DZ EC EE EG EH ER
+ES ET FI FJ FK FM FO FR GA GB GD GE GF GG GH GI GL
+GM GN GP GQ GR GS GT GU GW GY HK HM HN HR HT HU
+ID IE IL IM IN IO IQ IR IS IT JE JM JO JP KE KG KH
+KI KM KN KP KR KW KY KZ LA LB LC LI LK LR LS LT LU
+LV LY MA MC MD ME MF MG MH MK ML MM MN MO MP MQ MR
+MS MT MU MV MW MX MY MZ NA NC NE NF NG NI NL NO NP
+NR NU NZ OM PA PE PF PG PH PK PL PM PN PR PS PT PW
+PY QA RE RO RS RU RW SA SB SC SD SE SG SH SI SJ SK
+SL SM SN SO SR SS ST SV SX SY SZ TC TD TF TG TH TJ
+TK TL TM TN TO TR TT TV TW TZ UA UG UM US UY UZ VA
+VC VE VG VI VN VU WF WS YE YT ZA ZM ZW
+`.trim().split(/\s+/);
+
+let currentLanguage = "ar";
+let selectedCountry = "";
+
+function populateCountries(language) {
+    const select = document.getElementById("countrySelect");
+    if (!select) return;
+
+    const displayNames = new Intl.DisplayNames([language], {
+        type: "region"
+    });
+
+    select.innerHTML = "";
+
+    const allOption = document.createElement("option");
+    allOption.value = "";
+    allOption.textContent = translations[language].allCountries;
+    select.appendChild(allOption);
+
+    countryCodes
+        .map(code => ({ code, name: displayNames.of(code) }))
+        .filter(country => country.name !== country.code)
+        .sort((a, b) => a.name.localeCompare(b.name, language))
+        .forEach(country => {
+            const option = document.createElement("option");
+            option.value = country.code;
+            option.textContent = country.name;
+            select.appendChild(option);
+        });
+
+    select.value = selectedCountry;
+}
+
+function selectCountry(countryCode) {
+    selectedCountry = countryCode;
+    console.log("Selected country:", selectedCountry);
+}
+
+function changeLanguage(language) {
+    if (!translations[language]) return;
+
+    currentLanguage = language;
+    const t = translations[language];
+
+    document.documentElement.lang = language;
+    document.documentElement.dir = language === "ar" ? "rtl" : "ltr";
+
+    const setText = (selector, value) => {
+        const element = document.querySelector(selector);
+        if (element) element.textContent = value;
+    };
+
+    document.title = t.title;
+    setText(".logo-text h1", t.title);
+    setText(".logo-text p", t.subtitle);
+    setText(".hero h2", t.hero);
+    setText(".hero > p", t.description);
+    setText(".order-btn span:first-child", t.order);
+    setText("#countryLabel", t.country);
+    setText(".disclaimer", t.disclaimer);
+
+    const search = document.getElementById("searchInput");
+    if (search) search.placeholder = t.search;
+
+    document.querySelectorAll(".features li").forEach((item, index) => {
+        if (t.features[index]) item.textContent = t.features[index];
+    });
+
+    document.querySelectorAll(".category span").forEach((item, index) => {
+        if (t.categories[index]) item.textContent = t.categories[index];
+    });
+
+    document.querySelectorAll(".bottom-nav .nav-item").forEach((item, index) => {
+        const svg = item.querySelector("svg");
+        const label = t.nav[index];
+        if (label) {
+            item.textContent = "";
+            if (svg) item.appendChild(svg);
+            item.append(" " + label);
+        }
+    });
+
+    populateCountries(language);
+    localStorage.setItem("aramkoLanguage", language);
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+    const language = localStorage.getItem("aramkoLanguage") || "ar";
+    changeLanguage(language);
+
+    const countrySelect = document.getElementById("countrySelect");
+    if (countrySelect) {
+        countrySelect.addEventListener("change", event => {
+            selectCountry(event.target.value);
+        });
+    }
+});
